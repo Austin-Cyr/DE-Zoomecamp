@@ -27,8 +27,7 @@ City planners lacked a single source of truth location to review historical taxi
 
 ## Project Structure
 1. docker/
-   
-  a. Dockerfile                # Custom environment with Python, dbt, and Terraform CLIs
+   a. Dockerfile                # Custom environment with Python, dbt, and Terraform CLIs
   b. docker-compose.yml        # Spins up Kestra, Postgres, and dev runner containe
 3. terraform/
   a. main.tf                   # Cloud bucket and data warehouse dataset definitions
