@@ -24,7 +24,7 @@ tasks:
   - id: log_results
     type: io.kestra.plugin.core.log.Log
     message: |
-      ❌ Response WITHOUT RAG (no retrieved context):
+      ❌ Response WITHOUT RAG (no retrieved context): 
       {{ outputs.chat_without_rag.textOutput }}
       
       🤔 Did you notice that this response seems to be:
@@ -32,4 +32,4 @@ tasks:
       - Vague/generic
       - Listing features that haven't been added in exactly this version but rather a long time ago
       
-      👉 This is why context matters. Run `11_chat_with_rag.yaml` to see the accurate, context-grounded response.
+      👉 This is why context matters. Run `11_chat_with_rl` ag.yamto see the accurate, context-grounded response.

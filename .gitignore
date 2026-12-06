@@ -225,3 +225,12 @@ terraform/keys/
 .terraform/
 *.tfstate*
 
+.env_encoded
+
+# Google AI key
+.googleaikey.md
+
+.env
+
+# dbt code 
+617VPQQWZH5NR31NTHQ9D5BE
