@@ -1,20 +1,57 @@
 # NYC Taxi Trip Analytics Pipeline
 Showcase folder for project(s) completed via DE-Zoomcamp starting from October 2026. 
 
-# Purpose
-austin-cyr/de-zoomecamp is a Data Engineering Zoomcamp project designed to turn raw datasets into graphical charts in Looker through an end-to-end data pipeline. After spinning up the local environment in Docker, Kestra flows pull data from the DE Zoomcamp GitHub site into Google Cloud Storage buckets/BigQuery, where dbt transforms bucket data into raw tables and models it through staging into mart fact and dimension tables for BI visualization.
+## Overview
+An end-to-end batch data engineering pipeline that ingests raw data from https://github.com/DataTalksClub/nyc-tlc-data, provisions cloud infrastructure via **Terraform**, orchestrates ingestion into a cloud data lake and warehouse using **Kestra**, transforms data across `raw`, `staging`, and `mart` layers with **dbt**, and visualizes business metrics in **Looker Studio**.
 
-# Tech Stack
+### Problem Statement
+City planners lacked a single source of truth location to review historical taxi trips handled by the yellow and green taxis within the NYC limits across boroughs. The planners had access to monthly CSV files for each the yellow and green taxis, and wished for them to be sourced in one location, automatically uploaded and refreshed to a graphical chart to review trends across fares, boroughs and volume. 
 
-Languages & Notebooks: Python (.python-version, .py), Jupyter Notebooks (.ipynb), HCL (Terraform)
-Package Management: uv (pyproject.toml, uv.lock)
-Containerization: Docker (Dockerfile, docker-compose.yaml) and 
-Orchestration: Kestra workflow flows (flows/*.yaml)
-Infrastructure as Code: Terraform (terraform/main.tf)   
-Warehouse: Google Cloud Storage/Big Query
-Transformations: dbt
-Visualization: Looker
+## Tech Stack
+* **Containerization:** Docker & Docker Compose
+* **Infrastructure as Code (IaC):** Terraform
+* **Orchestration:** Kestra
+* **Cloud Storage & Data Warehouse:** Google Cloud Storage (GCS) & BigQuery *(or AWS S3 / Snowflake)*
+* **Data Transformation:** dbt (Data Build Tool)
+* **BI & Visualization:** Looker Studio
 
+## Architecture & Data Flow
+1. **Local Environment (Docker):** Containerizes Kestra, PostgreSQL (Kestra metadata backend), and local CLI tooling (Terraform + dbt) for reproducible execution.
+2. **Infrastructure Provisioning (Terraform):** Declaratively creates the cloud storage bucket (data lake) and data warehouse datasets (`raw`, `staging`, `marts`).
+3. **Ingestion & Orchestration (Kestra):** Scheduled/backfilled workflows extract data from [Source API / CSV URL], upload raw files to the GCS bucket, and load them into the `raw` warehouse dataset.
+4. **Transformation (dbt):** Models clean, deduplicate, and join data through three layers:
+   * `raw`: External or append-only tables mirroring source files.
+   * `staging`: Cleaned data types, standardized column names, and basic filtering.
+   * `marts`: Star-schema fact and dimension tables (`fct_trips`, `dim_zones`) optimized for BI queries.
+5. **Visualization (Looker Studio):** Connects directly to the `marts` dataset to power an interactive dashboard.
 
-#Architecture & Layout
-Data Flow: Docker sets up the local environment → Kestra flows fetch data from the DE Zoomcamp GitHub site into Google Cloud / BigQuery buckets → dbt transforms bucket data into raw tables and moves it through staging layers into mart fact and dimension tables → Looker renders graphical charts from the modeled data.DE-zoomcamp/ — Primary workspace housing application code, container setups, and orchestration definitions:flows/ — YAML workflow definitions (04.yaml, 06.yaml–09.yaml, and 10_chat_without_rag.yaml) handling scheduled/orchestrated tasks and chat workflows.src/pipeline/ — Modular Python package structure for pipeline logic.Root scripts & notebooks (ingest_data.py, pipeline.py, upload_taxi_zone.py, notebook.ipynb, upload_data.ipynb) — Data extraction, transformation, and loading routines.Environment & docs (Dockerfile, docker-compose.yaml, pyproject.toml, uv.lock, resources.md, tf_setup.md) — Container definitions, locked Python dependencies, and setup references.terraform/ — Cloud infrastructure provisioning files (main.tf, .terraform.lock.hcl) used to provision cloud resources.   Key Entry PointsDE-zoomcamp/docker-compose.yaml — Launches the multi-container local development and orchestration stackDE-zoomcamp/flows/04.yaml through 10_chat_without_rag.yaml — Kestra workflow definitions for pulling and orchestrating pipeline stepsDE-zoomcamp/ingest_data.py — Standalone script for ingesting dataset recordsDE-zoomcamp/pipeline.py — Core pipeline execution scriptDE-zoomcamp/upload_taxi_zone.py — Utility script for loading taxi zone lookup dataterraform/main.tf — Entry point for provisioning cloud infrastructure   
+## Project Structure
+1. docker/
+  a. Dockerfile                # Custom environment with Python, dbt, and Terraform CLIs
+  b. docker-compose.yml        # Spins up Kestra, Postgres, and dev runner containe
+3. terraform/
+  a. main.tf                   # Cloud bucket and data warehouse dataset definitions
+  b. keys                      # List of keys, added to .gitignore
+4. kestra/
+  a. 06_GCP_kv.yaml            # Explanatory flow
+  b. 07_GCP_setup.yaml         # Setup flow: Setup GCP bucket and dataset
+  c. 08_GCP_taxi.yaml          # Batch flow: Extract -> Cloud Bucket -> Raw Table
+  d. 09_GCP_taxi_schedule.yaml # Scheduled flow: Extract -> Cloud Bucket -> Raw Table
+5. dbt/
+  a. 
+│   ├── dbt_project.yml         # dbt project configuration and materialization rules
+│   ├── packages.yml            # dbt_utils / codegen dependencies
+│   └── models/
+│       ├── staging/
+│       │   ├── schema.yml      # Source definitions and data quality tests
+│       │   └── stg_source.sql  # Type casting and renaming
+│       └── marts/
+│           ├── schema.yml      # Primary key and relationship tests
+│           ├── dim_entities.sql
+│           └── fct_events.sql
+├── docs/
+│   ├── architecture.png        # System architecture diagram
+│   └── dashboard.png           # Screenshot of Looker Studio report
+├── .env.example                # Template for cloud credentials and project variables
+├── .gitignore
+└── README.md
