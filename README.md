@@ -11,7 +11,7 @@ City planners lacked a single source of truth location to review historical taxi
 * **Containerization:** Docker & Docker Compose
 * **Infrastructure as Code (IaC):** Terraform
 * **Orchestration:** Kestra
-* **Cloud Storage & Data Warehouse:** Google Cloud Storage (GCS) & BigQuery *(or AWS S3 / Snowflake)*
+* **Cloud Storage & Data Warehouse:** Google Cloud Storage (GCS) & BigQuery
 * **Data Transformation:** dbt (Data Build Tool)
 * **BI & Visualization:** Looker Studio
 
