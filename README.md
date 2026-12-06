@@ -26,32 +26,37 @@ City planners lacked a single source of truth location to review historical taxi
 5. **Visualization (Looker Studio):** Connects directly to the `marts` dataset to power an interactive dashboard.
 
 ## Project Structure
-1. docker/
-   a. Dockerfile                # Custom environment with Python, dbt, and Terraform CLIs
-  b. docker-compose.yml        # Spins up Kestra, Postgres, and dev runner containe
-3. terraform/
-  a. main.tf                   # Cloud bucket and data warehouse dataset definitions
-  b. keys                      # List of keys, added to .gitignore
-4. kestra/
-  a. 06_GCP_kv.yaml            # Explanatory flow
-  b. 07_GCP_setup.yaml         # Setup flow: Setup GCP bucket and dataset
-  c. 08_GCP_taxi.yaml          # Batch flow: Extract -> Cloud Bucket -> Raw Table
-  d. 09_GCP_taxi_schedule.yaml # Scheduled flow: Extract -> Cloud Bucket -> Raw Table
-5. dbt/
-  a. 
+```text
+├── docker/
+│   ├── Dockerfile              # Custom environment with Python, dbt, and Terraform CLIs
+│   └── docker-compose.yml      # Spins up Kestra, Postgres, and dev runner container
+├── terraform/
+│   ├── main.tf                 # Cloud bucket and data warehouse dataset definitions
+│   ├── keys           # Project ID, region, and resource naming variables
+├── kestra/
+│   |── 06_GCP_kv.yaml          # Explanatory flow
+│   |── 07_GCP_setup.yaml         # Setup flow: Setup GCP bucket and dataset
+│   |── 08_GCP_taxi.yaml          # Batch flow: Extract -> Cloud Bucket -> Raw Table
+│   |── 09_GCP_taxi_schedule.yaml # Scheduled flow: Extract -> Cloud Bucket -> Raw Table
+├── dbt/
 │   ├── dbt_project.yml         # dbt project configuration and materialization rules
-│   ├── packages.yml            # dbt_utils / codegen dependencies
+│   ├── packages.yml            # dbt_utils dependencies
+|   └── macros/
+│       ├── get_payment_type_description.sql # convert payment type descriptions from integers to descriptions
 │   └── models/
-│       ├── staging/
-│       │   ├── schema.yml      # Source definitions and data quality tests
-│       │   └── stg_source.sql  # Type casting and renaming
-│       └── marts/
-│           ├── schema.yml      # Primary key and relationship tests
-│           ├── dim_entities.sql
-│           └── fct_events.sql
+│       ├── core/
+│       │   ├── dim_zones.sql        # Dimension table of taxi zone references
+│       │   └── fact_trips.sql       # Combine Green and Yellow datasets
+│       └── staging/
+│           ├── schema.yml                  # Primary key and relationship tests
+│           ├── stg_green_trip_data.sql     # Script raw data into staging view, creating unique trip id, including macros
+│           └── stg_yellow_trip_data.sql    # Script raw data into staging view, creating unique trip id, including macros
+|   └── seeds/
+│       ├── taxi_lookup_zone.csv             # source file for dim_zones
 ├── docs/
 │   ├── architecture.png        # System architecture diagram
 │   └── dashboard.png           # Screenshot of Looker Studio report
 ├── .env.example                # Template for cloud credentials and project variables
 ├── .gitignore
 └── README.md
+```
