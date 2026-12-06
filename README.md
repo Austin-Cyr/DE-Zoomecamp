@@ -1,5 +1,5 @@
 # NYC Taxi Trip Analytics Pipeline
-Showcase folder for project(s) completed via DE-Zoomcamp starting from October 2026. 
+Showcase folder for project(s) completed via DE-Zoomcamp starting from October 2026 to December 2026.
 
 ## Overview
 An end-to-end batch data engineering pipeline that ingests raw data from https://github.com/DataTalksClub/nyc-tlc-data, provisions cloud infrastructure via **Terraform**, orchestrates ingestion into a cloud data lake and warehouse using **Kestra**, transforms data across `raw`, `staging`, and `mart` layers with **dbt**, and visualizes business metrics in **Looker Studio**.
