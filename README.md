@@ -1,4 +1,4 @@
-# DE-Zoomecamp
+# NYC Taxi Trip Analytics Pipeline
 Showcase folder for project(s) completed via DE-Zoomcamp starting from October 2026. 
 
 # Purpose
