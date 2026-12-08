@@ -1,0 +1,13 @@
+# Hide configuration, infrastructure, and orchestration files from the language bar
+*.yml linguist-detectable=false
+*.yaml linguist-detectable=false
+*.tf linguist-detectable=false
+*.hcl linguist-detectable=false
+Dockerfile linguist-detectable=false
+*.sh linguist-detectable=false
+*.json linguist-detectable=false
+*.md linguist-detectable=false
+
+# Ensure SQL and Python are explicitly tracked
+*.sql linguist-detectable=true
+*.py linguist-detectable=true
