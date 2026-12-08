@@ -2,7 +2,7 @@
 Showcase folder for project(s) completed via DE-Zoomcamp starting from October 2026 to December 2026.
 
 ## Overview
-An end-to-end batch data engineering pipeline that ingests raw data from https://github.com/DataTalksClub/nyc-tlc-data, provisions cloud infrastructure via **Terraform**, orchestrates ingestion into a cloud data lake and warehouse using **Kestra**, transforms data across `raw`, `staging`, and `mart` layers with **dbt**, and visualizes business metrics in **Looker Studio**.
+An end-to-end batch data engineering pipeline that ingests raw data from https://github.com/DataTalksClub/nyc-tlc-data, provisions cloud infrastructure via **Terraform**, orchestrates ingestion into a cloud data lake and warehouse using **Kestra**, transforms data across `raw`, `staging`, and `mart` layers with **dbt**, and visualizes business metrics in **Data Studio**.
 
 ### Problem Statement
 City planners lacked a single source of truth location to review historical taxi trips handled by the yellow and green taxis within the NYC limits across boroughs. The planners had access to monthly CSV files for each the yellow and green taxis, and wished for them to be sourced in one location, automatically uploaded and refreshed to a graphical chart to review trends across fares, boroughs and volume. 
